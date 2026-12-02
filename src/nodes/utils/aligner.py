@@ -56,7 +56,7 @@ class AudioBatchAligner:
             # For other multi-channel counts (e.g. 5.1), this simple logic might not be ideal.
             # For now, default to max, but this could be an error or require downmixing node.
             logger.warning(f"Complex channel counts detected (C1={c1}, C2={c2}). Defaulting to max channels "
-                           f"({max(c1,c2)}) and hoping for downstream compatibility. Explicit mono/stereo "
+                           f"({max(c1, c2)}) and hoping for downstream compatibility. Explicit mono/stereo "
                            "alignment is preferred for this node.")
             self.target_channels = max(c1, c2)
 
