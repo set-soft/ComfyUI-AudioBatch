@@ -21,13 +21,13 @@ jobs:
     # We can test against multiple Python versions
     strategy:
       matrix:
-        python-version: ["3.10", "3.11", "3.12"] # Specify Python versions you want to support
+        python-version: ["3.11", "3.12", "3.13"] # Specify Python versions you want to support
 
     # Steps represent a sequence of tasks that will be executed as part of the job
     steps:
       # 1. Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       # 2. Sets up the specified version of Python
       - name: Set up Python ${{ matrix.python-version }}
@@ -41,8 +41,8 @@ jobs:
           python -m pip install --upgrade pip
           # Install PyTorch for CPU first. This is crucial for non-GPU runners.
           # We get the corresponding torch/torchaudio CPU URLs from pytorch.org.
-          # This command is for PyTorch 2.2.1 on Linux. Adjust if needed.
-          pip install torch==2.2.1+cpu torchaudio==2.2.1+cpu --index-url https://download.pytorch.org/whl/cpu
+          pip install torch==2.14.1+cpu torchaudio==2.11.0+cpu --index-url https://download.pytorch.org/whl/cpu
+          pip install av
           # Check for a requirements-dev.txt file in the src directory
           if [ -f src/requirements-dev.txt ]; then pip install -r src/requirements-dev.txt; fi
 
