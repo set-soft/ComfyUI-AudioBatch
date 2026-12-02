@@ -1,4 +1,4 @@
 torch
 torchaudio
 numpy
-seconohe>=1.0.2
+seconohe>=1.0.7
